@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador Óptico Celeste — Reingeniería D3-Celestial</title>
+  <link rel="stylesheet" href="celestial.css" />
+  <link rel="stylesheet" href="css/observatory.css" />
+  <script src="lib/d3.min.js"></script>
+  <script src="lib/d3.geo.projection.min.js"></script>
+  <script src="celestial.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>✦ Simulador Óptico de Observación Celeste</h1>
+    <span>Reingeniería de Software · D3-Celestial</span>
+  </header>
+
+  <main class="workspace">
+    <section class="map-container">
+      <div id="celestial-map"></div>
+      <p class="map-hint">Haz clic sobre cualquier estrella u objeto de cielo profundo para inspeccionar su visibilidad.</p>
+    </section>
+
+    <aside class="sidebar">
+      <section class="card">
+        <h2>1. Equipo Óptico y Cielo</h2>
+
+        <div class="control-group">
+          <label for="preset-select">Instrumento predefinido</label>
+          <select id="preset-select">
+            <option value="7">Ojo desnudo (7 mm)</option>
+            <option value="50" selected>Binoculares 10×50 (50 mm)</option>
+            <option value="80">Telescopio Refractor (80 mm)</option>
+            <option value="150">Telescopio Reflector (150 mm)</option>
+            <option value="200">Dobsoniano (200 mm)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="aperture-range">
+            <span>Apertura óptica (D)</span>
+            <strong id="aperture-val">50 mm</strong>
+          </label>
+          <input type="range" id="aperture-range" min="5" max="350" value="50" />
+        </div>
+
+        <div class="control-group">
+          <label for="bortle-range">
+            <span>Contaminación lumínica (Bortle)</span>
+            <strong id="bortle-val">4 — Cielo rural/transición</strong>
+          </label>
+          <input type="range" id="bortle-range" min="1" max="9" value="4" />
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <span class="value" id="metric-meff">--</span>
+            <span class="label">Mag. límite efectiva</span>
+          </div>
+          <div class="metric-box">
+            <span class="value" id="metric-dawes">--</span>
+            <span class="label">Resolución Dawes</span>
+          </div>
+          <div class="metric-box">
+            <span class="value" id="metric-nelm">--</span>
+            <span class="label">Mag. ojo desnudo</span>
+          </div>
+          <div class="metric-box">
+            <span class="value" id="metric-catalog">--</span>
+            <span class="label">Catálogo activo</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Ficha Técnica del Astro</h2>
+        <div id="inspector-content" class="inspector-empty">
+          Selecciona un punto en el planisferio para calcular sus coordenadas ecuatoriales, magnitud y diagnóstico de visibilidad con tu equipo actual.
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <script src="optics/visibilityModel.js"></script>
+  <script src="optics/skyInspector.js"></script>
+  <script src="optics/observatoryController.js"></script>
+</body>
+</html>
