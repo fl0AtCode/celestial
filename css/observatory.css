@@ -199,3 +199,245 @@ select {
     grid-template-columns: 1fr;
   }
 }
+
+/* --- Controles de Cielo Local y Horizonte --- */
+.mode-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background-color: var(--card-bg);
+  padding: 4px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.mode-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  padding: 7px 8px;
+  border-radius: 7px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mode-btn.active {
+  background-color: var(--accent-pink);
+  color: #161224;
+}
+
+.local-panel {
+  background-color: rgba(38, 33, 56, 0.65);
+  border: 1px dashed var(--border-soft);
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 12px;
+}
+
+.local-panel.hidden {
+  display: none;
+}
+
+.inline-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.inline-row select,
+.inline-row input[type="datetime-local"],
+.inline-row input[type="number"] {
+  flex: 1;
+  background-color: var(--card-bg);
+  color: var(--text-main);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 0.8rem;
+  color-scheme: dark;
+}
+
+.btn-mini {
+  background-color: var(--card-bg);
+  color: var(--accent-lavender);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 6px 9px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-mini:hover {
+  border-color: var(--accent-pink);
+  color: var(--accent-pink);
+}
+
+.coords-caption {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+  text-align: right;
+}
+
+.compass-bar {
+  display: grid;
+  grid-template-columns: 1.6fr repeat(4, 1fr);
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.compass-btn {
+  background-color: var(--card-bg);
+  color: var(--accent-pink);
+  border: 1px solid var(--border-soft);
+  border-radius: 7px;
+  padding: 5px 4px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.compass-btn:hover {
+  background-color: var(--accent-pink);
+  color: #161224;
+}
+
+/* --- Visor HUD de Cámara en Primera Persona --- */
+.planetarium-hud {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.planetarium-hud.hidden {
+  display: none;
+}
+
+.hud-pill {
+  background-color: rgba(18, 16, 28, 0.85);
+  border: 1px solid var(--border-soft);
+  color: var(--accent-pink);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+}
+
+/* --- Capa de Suelo Nocturno y Control Táctil Primera Persona --- */
+.map-stage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#horizon-overlay {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 10px;
+  z-index: 5;
+}
+
+.map-stage.first-person-active {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.map-stage.first-person-active:active {
+  cursor: grabbing;
+}
+
+.map-stage.first-person-active #celestial-map canvas {
+  pointer-events: none;
+}
+
+/* --- Brújula Minimalista y Barra de Inclinación --- */
+.gaze-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.planetarium-hud {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.compass-widget {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: rgba(18, 16, 28, 0.85);
+  border: 1px solid rgba(244, 162, 184, 0.45);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+.compass-pointer {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 7px solid var(--accent-pink);
+  z-index: 2;
+}
+
+.compass-dial {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.08s linear;
+}
+
+.c-mark {
+  position: absolute;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.c-n { top: 4px; left: 50%; transform: translateX(-50%); color: var(--accent-pink); }
+.c-s { bottom: 4px; left: 50%; transform: translateX(-50%); }
+.c-e { right: 6px; top: 50%; transform: translateY(-50%); }
+.c-o { left: 6px; top: 50%; transform: translateY(-50%); }
+
+.hud-readout {
+  background: rgba(18, 16, 28, 0.85);
+  border: 1px solid var(--border-soft);
+  color: var(--accent-lavender);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.first-person-active #celestial-zoomin,
+.first-person-active #celestial-zoomout {
+  display: none !important;
+}

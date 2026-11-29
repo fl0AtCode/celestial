@@ -18,13 +18,74 @@
 
   <main class="workspace">
     <section class="map-container">
-      <div id="celestial-map"></div>
-      <p class="map-hint">Haz clic sobre cualquier estrella u objeto de cielo profundo para inspeccionar su visibilidad.</p>
+      <div id="planetarium-hud" class="planetarium-hud hidden">
+        <div class="compass-widget" title="Dirección de mirada">
+          <div class="compass-pointer"></div>
+          <div class="compass-dial" id="compass-dial">
+            <span class="c-mark c-n">N</span>
+            <span class="c-mark c-e">E</span>
+            <span class="c-mark c-s">S</span>
+            <span class="c-mark c-o">O</span>
+          </div>
+        </div>
+        <div class="hud-readout" id="hud-readout">Oeste · 270° · Elev. 18°</div>
+      </div>
+
+      <div id="map-stage" class="map-stage">
+        <div id="celestial-map"></div>
+        <canvas id="horizon-overlay"></canvas>
+      </div>
+      <p class="map-hint" id="map-hint-text">Haz clic sobre cualquier estrella u objeto de cielo profundo para inspeccionar su visibilidad.</p>
     </section>
 
     <aside class="sidebar">
       <section class="card">
         <h2>1. Equipo Óptico y Cielo</h2>
+
+        <div class="mode-toggle">
+          <button type="button" class="mode-btn active" id="btn-mode-global">Cielo Global (360°)</button>
+          <button type="button" class="mode-btn" id="btn-mode-local">Desde mi ubicación</button>
+        </div>
+
+        <div id="local-controls" class="local-panel hidden">
+          <div class="control-group">
+            <label for="city-select">Ubicación del observador</label>
+            <div class="inline-row">
+              <select id="city-select">
+                <option value="concepcion" selected>Concepción / Talcahuano</option>
+                <option value="santiago">Santiago Centro</option>
+                <option value="atacama">San Pedro de Atacama</option>
+                <option value="custom">Ubicación detectada / manual</option>
+              </select>
+              <button type="button" class="btn-mini" id="btn-gps" title="Detectar ubicación actual">📍 GPS</button>
+            </div>
+            <div class="coords-caption" id="gps-status"></div>
+          </div>
+
+          <div class="control-group">
+            <label>Coordenadas (Latitud / Longitud)</label>
+            <div class="inline-row">
+              <input type="number" id="input-lat" step="0.01" min="-90" max="90" value="-36.73" title="Latitud" />
+              <input type="number" id="input-lon" step="0.01" min="-180" max="180" value="-73.11" title="Longitud" />
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="obs-datetime">Fecha y hora local</label>
+            <div class="inline-row">
+              <input type="datetime-local" id="obs-datetime" />
+              <button type="button" class="btn-mini" id="btn-now">Ahora</button>
+            </div>
+          </div>
+
+          <div class="control-group" style="margin-bottom: 2px;">
+            <label>Inclinación de mirada</label>
+            <div class="gaze-bar">
+              <button type="button" class="compass-btn" data-dir="horizon">👁 Frente (Horizonte)</button>
+              <button type="button" class="compass-btn" data-dir="zenith">⬆ Arriba (Cenit)</button>
+            </div>
+          </div>
+        </div>
 
         <div class="control-group">
           <label for="preset-select">Instrumento predefinido</label>
@@ -48,7 +109,7 @@
         <div class="control-group">
           <label for="bortle-range">
             <span>Contaminación lumínica (Bortle)</span>
-            <strong id="bortle-val">4 — Cielo rural/transición</strong>
+            <strong id="bortle-val">4 — Transición rural/suburbana</strong>
           </label>
           <input type="range" id="bortle-range" min="1" max="9" value="4" />
         </div>
@@ -83,6 +144,8 @@
   </main>
 
   <script src="optics/visibilityModel.js"></script>
+  <script src="optics/localSky.js"></script>
+  <script src="optics/horizonRenderer.js"></script>
   <script src="optics/skyInspector.js"></script>
   <script src="optics/observatoryController.js"></script>
 </body>
