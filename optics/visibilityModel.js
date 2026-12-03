@@ -31,7 +31,7 @@
    */
   function calculateNelmFromBortle(bortleClass) {
     const b = Math.min(9, Math.max(1, Number(bortleClass) || 4));
-    return 7.6 - 0.5 * (b - 1);
+    return 7.6 - 0.58 * (b - 1);
   }
 
   /**
@@ -41,7 +41,7 @@
     const mLim = calculateTheoreticalLimit(apertureMm);
     const nelm = calculateNelmFromBortle(bortleClass);
     const skyDegradation = Math.max(0, 6.5 - nelm);
-    const effective = mLim - 0.75 * skyDegradation;
+    const effective = mLim - 0.85 * skyDegradation;
     return Number(Math.max(1.5, effective).toFixed(2));
   }
 

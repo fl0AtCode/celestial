@@ -45,3 +45,4 @@ En el sistema original, las vistas de demostración (`demo/interactive.html`) in
        │           └──► [ celestial.min.js ] ────────► [ data/*.json ] (Motor D3 y Catálogos)
        │
        └──► [ optics/skyInspector.js ]           (Proyección Inversa y Diagnóstico Óptico)
+```
